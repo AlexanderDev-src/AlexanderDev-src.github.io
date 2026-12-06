@@ -1,0 +1,89 @@
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - generic [ref=e136]:
+      - generic [ref=e137]:
+        - heading "Alexander Sanford" [level=1] [ref=e138]
+        - generic [ref=e139]: Patcharapol Pantawee · CS @ Khon Kaen University · TH
+      - generic [ref=e140]:
+        - generic [ref=e141]: SYSTEM ALX
+        - generic [ref=e142]: 2 PLANETS · 1 BELT
+    - generic [ref=e143]:
+      - generic [ref=e144]:
+        - generic: TypeScript
+        - generic: C++
+        - generic: Python
+        - generic: Java
+        - generic: Go · learning
+      - generic [ref=e165]: II · SOCIAL × MENTAL HEALTH
+      - generic [ref=e170]: I · NABLA
+      - generic [ref=e174]: AS
+      - paragraph [ref=e176]: Always learning, always shipping.
+      - generic [ref=e177]: featured planets · details below
+  - generic [ref=e178]:
+    - generic [ref=e179]:
+      - generic [ref=e180]: 02 — FEATURED PLANETS
+      - generic [ref=e181]: 2 PUBLIC REPOS
+    - generic [ref=e182]:
+      - article [ref=e183]:
+        - generic [ref=e186]:
+          - generic [ref=e187]: PLANET I
+          - heading "Nabla" [level=3] [ref=e188]
+        - paragraph [ref=e189]: Tiny reverse-mode autodiff engine + neural net library in C++23. Header-only, no dependencies.
+        - generic [ref=e190]:
+          - generic [ref=e191]: 98.40%
+          - generic [ref=e192]: MNIST accuracy · PyTorch 98.50%
+        - generic [ref=e193]:
+          - generic [ref=e194]:
+            - generic [ref=e195]: C++23
+            - generic [ref=e196]: OpenMP
+            - generic [ref=e197]: MIT
+          - link "View repo →" [ref=e198] [cursor=pointer]:
+            - /url: https://github.com/AlexanderDev-src/nabla
+      - article [ref=e199]:
+        - generic [ref=e204]:
+          - generic [ref=e205]: PLANET II
+          - heading "Social × Mental Health" [level=3] [ref=e206]
+        - paragraph [ref=e207]: How daily lifestyle and social media use relate to mental health. Two-person data science study.
+        - generic [ref=e208]:
+          - generic [ref=e209]: DASS-21
+          - generic [ref=e210]: Thai version · NHANES + own survey
+        - generic [ref=e211]:
+          - generic [ref=e212]:
+            - generic [ref=e213]: Data science
+            - generic [ref=e214]: NHANES
+            - generic [ref=e215]: Survey
+          - link "View repo →" [ref=e216] [cursor=pointer]:
+            - /url: https://github.com/AlexanderDev-src/DataSci_Social_and_MentalHealth
+  - generic [ref=e217]:
+    - 'img "Clean Architecture as planet layers: Domain at the core, then Application, Interface and Infrastructure" [ref=e218]'
+    - generic [ref=e223]:
+      - generic [ref=e224]:
+        - generic [ref=e225]: 03 — NOW BUILDING
+        - generic [ref=e226]:
+          - generic [ref=e227]: IN PROGRESS
+          - generic [ref=e229]: PRIVATE ORG REPO
+      - heading "Phone Shop System" [level=2] [ref=e233]
+      - paragraph [ref=e234]: "Database project for a mobile phone shop: domain-driven core, Clean Architecture layers from Domain out to Elysia and PostgreSQL."
+      - generic [ref=e235]:
+        - generic [ref=e236]: TypeScript
+        - generic [ref=e237]: Bun
+        - generic [ref=e238]: Elysia
+        - generic [ref=e239]: PostgreSQL
+        - generic [ref=e240]: DDD
+        - generic [ref=e241]: Clean Architecture
+        - generic [ref=e242]: Database design
+  - generic [ref=e243]:
+    - generic [ref=e274]:
+      - generic [ref=e275]: 04 — SIGNAL FROM THE CORE
+      - paragraph [ref=e276]: I'd rather understand a system than just use it.
+      - paragraph [ref=e277]: Born 2006, studying CS in Khon Kaen, Thailand. This profile logs my progress — from humble beginnings to everything yet to come.
+    - generic [ref=e278]:
+      - link "Visit my portfolio alexanderdev-src.github.io" [ref=e279] [cursor=pointer]:
+        - /url: https://alexanderdev-src.github.io
+        - generic [ref=e280]:
+          - generic [ref=e281]: Visit my portfolio
+          - generic [ref=e282]: alexanderdev-src.github.io
+      - link "alexander.sanford.contact@pm.me" [ref=e286] [cursor=pointer]:
+        - /url: mailto:alexander.sanford.contact@pm.me
+      - link "LinkedIn ↗" [ref=e287] [cursor=pointer]:
+        - /url: "#"

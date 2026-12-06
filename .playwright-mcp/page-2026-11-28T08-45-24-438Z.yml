@@ -1,0 +1,28 @@
+- article [ref=f5e2]:
+  - paragraph [ref=f5e3]:
+    - 'img "Alexander Sanford (Patcharapol Pantawee), CS at Khon Kaen University. Planets Nabla and Social × Mental Health orbit the sun, with a belt of languages: TypeScript, C++, Python, Java, Go (learning). Always learning, always shipping." [ref=f5e4]'
+  - paragraph [ref=f5e5]:
+    - 'img "Featured planets: 2 public repos" [ref=f5e6]'
+  - paragraph [ref=f5e7]:
+    - link [ref=f5e8] [cursor=pointer]:
+      - /url: https://github.com/AlexanderDev-src/nabla
+      - 'img "Planet I, Nabla: tiny reverse-mode autodiff engine and neural net library in C++23. 98.40% MNIST accuracy. View repo." [ref=f5e9]'
+    - link [ref=f5e10] [cursor=pointer]:
+      - /url: https://github.com/AlexanderDev-src/DataSci_Social_and_MentalHealth
+      - 'img "Planet II, Social × Mental Health: how daily lifestyle and social media use relate to mental health. DASS-21, Thai version. View repo." [ref=f5e11]'
+  - paragraph [ref=f5e12]:
+    - 'img "Now building: Phone Shop System, a database project for a mobile phone shop with a domain-driven core and Clean Architecture, on Elysia and PostgreSQL. In progress, private org repo." [ref=f5e13]'
+  - paragraph [ref=f5e14]:
+    - img "I'd rather understand a system than just use it. Born 2006, studying CS in Khon Kaen, Thailand." [ref=f5e15]
+  - paragraph [ref=f5e16]:
+    - link [ref=f5e17] [cursor=pointer]:
+      - /url: https://alexanderdev-src.github.io/
+      - 'img "Visit my portfolio: alexanderdev-src.github.io" [ref=f5e18]'
+  - paragraph [ref=f5e19]:
+    - link [ref=f5e20] [cursor=pointer]:
+      - /url: mailto:alexander.sanford.contact@pm.me
+      - code [ref=f5e21]: alexander.sanford.contact@pm.me
+    - text: ·
+    - link [ref=f5e22] [cursor=pointer]:
+      - /url: https://www.linkedin.com/in/alexanderxorpatcharapol/
+      - code [ref=f5e23]: LinkedIn ↗

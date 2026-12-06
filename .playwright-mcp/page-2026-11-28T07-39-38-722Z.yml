@@ -1,0 +1,315 @@
+- generic [active] [ref=f7e1]:
+  - link "Skip to content" [ref=f7e2] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f7e4]:
+    - banner [ref=f7e5]:
+      - navigation "Primary" [ref=f7e6]:
+        - link "ALEXANDER SANFORD" [ref=f7e7] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f7e9]:
+          - link "Projects" [ref=f7e10] [cursor=pointer]:
+            - /url: "#work"
+          - link "Skills" [ref=f7e11] [cursor=pointer]:
+            - /url: "#skills"
+          - link "About" [ref=f7e12] [cursor=pointer]:
+            - /url: "#about"
+          - link "Contact" [ref=f7e13] [cursor=pointer]:
+            - /url: "#contact"
+          - generic [ref=f7e14]: Studying & building projects · Open to internships
+    - main [ref=f7e16]:
+      - region "Introduction" [ref=f7e17]:
+        - generic [ref=f7e18]:
+          - paragraph [ref=f7e19]:
+            - generic [ref=f7e20]: Junior Developer
+            - generic [aria-hidden] [ref=f7e21]: ✦
+            - generic [ref=f7e22]: Web · Data · AI
+            - generic [aria-hidden] [ref=f7e23]: ✦
+            - generic [ref=f7e24]:
+              - text: Local time
+              - time [ref=f7e25]: 14:39
+          - generic [ref=f7e26]:
+            - heading "Hi, I'm Alexander." [level=1] [ref=f7e27]:
+              - generic [ref=f7e28]: Hi, I'm
+              - generic [ref=f7e29]: Alexander.
+            - paragraph [ref=f7e30]: "Or : Patcharapol Pantawee (Thai)"
+          - paragraph [ref=f7e31]: I'm a second year student in University and junior developer. I build full-stack web apps, and I explore data science, machine learning, and deep learning. Right now I'm focus on studying but still looking for internships
+          - generic [ref=f7e32]:
+            - link "Explore my work" [ref=f7e33] [cursor=pointer]:
+              - /url: "#work"
+              - text: Explore my work
+              - generic [aria-hidden] [ref=f7e34]: →
+            - group "Résumé" [ref=f7e35]:
+              - link "English" [ref=f7e37] [cursor=pointer]:
+                - /url: /Alexander-Sanford-Resume.pdf
+                - text: English
+                - generic [aria-hidden] [ref=f7e38]: ↗
+              - link "ไทย" [ref=f7e39] [cursor=pointer]:
+                - /url: /Alexander-Sanford-Resume-TH.pdf
+                - text: ไทย
+                - generic [aria-hidden] [ref=f7e40]: ↗
+            - group "CV" [ref=f7e41]:
+              - link "English" [ref=f7e43] [cursor=pointer]:
+                - /url: /Alexander-Sanford-CV.pdf
+                - text: English
+                - generic [aria-hidden] [ref=f7e44]: ↗
+              - link "ไทย" [ref=f7e45] [cursor=pointer]:
+                - /url: /Alexander-Sanford-CV-TH.pdf
+                - text: ไทย
+                - generic [aria-hidden] [ref=f7e46]: ↗
+        - generic [aria-hidden] [ref=f7e48]: Scroll to fly ↓
+      - generic [ref=f7e49]:
+        - generic [ref=f7e50]:
+          - generic [ref=f7e51]:
+            - generic [ref=f7e52]: 01 / PROJECTS
+            - heading "Things I've built" [level=2] [ref=f7e53]
+          - generic [ref=f7e54]: Web · Machine Learning · Deep Learning · Data
+          - group "Filter projects" [ref=f7e55]:
+            - button "All 7" [pressed] [ref=f7e56] [cursor=pointer]:
+              - text: All
+              - generic [ref=f7e57]: "7"
+            - button "Full-stack 3" [ref=f7e59] [cursor=pointer]:
+              - text: Full-stack
+              - generic [ref=f7e60]: "3"
+            - button "Back-end 2" [ref=f7e61] [cursor=pointer]:
+              - text: Back-end
+              - generic [ref=f7e62]: "2"
+            - button "Deep Learning 1" [ref=f7e63] [cursor=pointer]:
+              - text: Deep Learning
+              - generic [ref=f7e64]: "1"
+            - button "Data Science 1" [ref=f7e65] [cursor=pointer]:
+              - text: Data Science
+              - generic [ref=f7e66]: "1"
+            - button "Neural Network 1" [ref=f7e67] [cursor=pointer]:
+              - text: Neural Network
+              - generic [ref=f7e68]: "1"
+            - button "Rust 2" [ref=f7e70] [cursor=pointer]:
+              - text: Rust
+              - generic [ref=f7e71]: "2"
+            - button "Java 1" [ref=f7e72] [cursor=pointer]:
+              - text: Java
+              - generic [ref=f7e73]: "1"
+            - button "C++ 1" [ref=f7e74] [cursor=pointer]:
+              - text: C++
+              - generic [ref=f7e75]: "1"
+            - button "Python 2" [ref=f7e76] [cursor=pointer]:
+              - text: Python
+              - generic [ref=f7e77]: "2"
+            - button "TypeScript 3" [ref=f7e78] [cursor=pointer]:
+              - text: TypeScript
+              - generic [ref=f7e79]: "3"
+          - paragraph [ref=f7e80]
+        - generic [ref=f7e81]:
+          - article [ref=f7e82]:
+            - button "View photos of Meridian" [ref=f7e83] [cursor=pointer]:
+              - generic: Desktop app
+              - generic: 4 photos · View →
+            - generic [ref=f7e86]:
+              - generic [ref=f7e87]:
+                - heading "Meridian" [level=3] [ref=f7e88]
+                - generic [ref=f7e89]: 22 Nov 2026 - 24 Nov 2026
+              - paragraph [ref=f7e90]: A desktop focus timer where each session is a flight. Pick a departure and a duration, board a real route that takes about that long, and watch the plane cross the globe while you work. It keeps a logbook of your flights, with stats, streaks and tags, plus sounds and alerts for landing.
+              - list [ref=f7e91]:
+                - listitem [ref=f7e92]: Tauri
+                - listitem [ref=f7e93]: Rust
+                - listitem [ref=f7e94]: TypeScript
+                - listitem [ref=f7e95]: Tailwind CSS
+                - listitem [ref=f7e96]: SQLite
+              - link "Code" [ref=f7e98] [cursor=pointer]:
+                - /url: https://github.com/AlexanderDev-src/meridian
+                - text: Code
+                - generic [aria-hidden] [ref=f7e99]: ↗
+          - article [ref=f7e100]:
+            - button "View photos of Plagiarism Checker" [ref=f7e101] [cursor=pointer]:
+              - generic: Full-stack web app
+              - generic: 6 photos · View →
+            - generic [ref=f7e104]:
+              - generic [ref=f7e105]:
+                - heading "Plagiarism Checker" [level=3] [ref=f7e106]
+                - generic [ref=f7e107]: 10 Nov 2026 - 11 Nov 2026
+              - paragraph [ref=f7e108]: Upload a document and get back a similarity percentage plus the matching passages, each linked to its source. It picks random phrases, searches Google for them, scrapes the top results and compares the text.
+              - list [ref=f7e109]:
+                - listitem [ref=f7e110]: Python
+                - listitem [ref=f7e111]: Flask
+                - listitem [ref=f7e112]: Svelte
+                - listitem [ref=f7e113]: Astro
+              - generic [ref=f7e114]:
+                - link "Live demo" [ref=f7e115] [cursor=pointer]:
+                  - /url: https://plagiarism-checker-rose.vercel.app
+                  - text: Live demo
+                  - generic [aria-hidden] [ref=f7e116]: ↗
+                - link "Brief (DevProjects)" [ref=f7e117] [cursor=pointer]:
+                  - /url: https://www.codementor.io/projects/web/plagiarism-checker-website-atx32nf0oa
+                  - text: Brief (DevProjects)
+                  - generic [aria-hidden] [ref=f7e118]: ↗
+                - link "Code" [ref=f7e119] [cursor=pointer]:
+                  - /url: https://github.com/AlexanderDev-src/plagiarism-checker
+                  - text: Code
+                  - generic [aria-hidden] [ref=f7e120]: ↗
+          - article [ref=f7e121]:
+            - button "View photos of Nabla" [ref=f7e122] [cursor=pointer]:
+              - generic: Neural Network
+              - generic: 3 photos · View →
+            - generic [ref=f7e125]:
+              - generic [ref=f7e126]:
+                - heading "Nabla" [level=3] [ref=f7e127]
+                - generic [ref=f7e128]: Sep 2026 - 31 Oct 2026
+              - paragraph [ref=f7e129]: "∇ : A tiny reverse-mode autodiff engine and neural network library in C++23. Header-only, zero dependencies, 98% on MNIST."
+              - list [ref=f7e130]:
+                - listitem [ref=f7e131]: C++
+                - listitem [ref=f7e132]: Neural Network
+                - listitem [ref=f7e133]: Deep Learning
+              - link "Code" [ref=f7e135] [cursor=pointer]:
+                - /url: https://github.com/AlexanderDev-src/nabla
+                - text: Code
+                - generic [aria-hidden] [ref=f7e136]: ↗
+          - article [ref=f7e137]:
+            - button "View photos of Social Media & Mental Health" [ref=f7e138] [cursor=pointer]:
+              - generic: Data Science · Year 2
+              - generic: 10 photos · View →
+            - generic [ref=f7e141]:
+              - generic [ref=f7e142]:
+                - heading "Social Media & Mental Health" [level=3] [ref=f7e143]
+                - generic [ref=f7e144]: Aug 2026 - Oct 2026
+              - paragraph [ref=f7e145]: A study of how time on social media, and the kind of content, relate to university students' mental well-being. The public Kaggle datasets turned out to be synthetic, so I ran my own survey at Khon Kaen University (121 students, Thai DASS-21) and analysed it in Python. Hours online show no link to depression, anxiety, or stress. Money problems show the strongest link. The results are in a full report and a paper in the AUCC conference format.
+              - list [ref=f7e146]:
+                - listitem [ref=f7e147]: Python
+                - listitem [ref=f7e148]: pandas
+                - listitem [ref=f7e149]: SciPy
+                - listitem [ref=f7e150]: Matplotlib
+                - listitem [ref=f7e151]: LaTeX
+              - generic [ref=f7e152]:
+                - link "Live demo" [ref=f7e153] [cursor=pointer]:
+                  - /url: https://alexanderdev-src.github.io/DataSci_Social_and_MentalHealth/
+                  - text: Live demo
+                  - generic [aria-hidden] [ref=f7e154]: ↗
+                - link "Full report" [ref=f7e155] [cursor=pointer]:
+                  - /url: https://github.com/AlexanderDev-src/DataSci_Social_and_MentalHealth/blob/main/Report_Full-report-0209Update1.pdf
+                  - text: Full report
+                  - generic [aria-hidden] [ref=f7e156]: ↗
+                - link "AUCC paper" [ref=f7e157] [cursor=pointer]:
+                  - /url: https://github.com/AlexanderDev-src/DataSci_Social_and_MentalHealth/blob/main/Report_aucc.pdf
+                  - text: AUCC paper
+                  - generic [aria-hidden] [ref=f7e158]: ↗
+                - link "Code" [ref=f7e159] [cursor=pointer]:
+                  - /url: https://github.com/AlexanderDev-src/DataSci_Social_and_MentalHealth
+                  - text: Code
+                  - generic [aria-hidden] [ref=f7e160]: ↗
+      - generic [ref=f7e161]:
+        - generic [ref=f7e162]:
+          - generic [ref=f7e163]: 02 / SKILLS
+          - heading "Tools I use" [level=2] [ref=f7e164]
+        - generic [ref=f7e165]:
+          - generic [ref=f7e166]:
+            - heading "Languages & Frameworks" [level=3] [ref=f7e167]
+            - list [ref=f7e168]:
+              - listitem [ref=f7e169]: C++
+              - listitem [ref=f7e171]: Python
+              - listitem [ref=f7e173]: Rust
+              - listitem [ref=f7e175]: Golang
+              - listitem [ref=f7e177]: TypeScript
+              - listitem [ref=f7e179]: Elysia
+              - listitem [ref=f7e181]: JavaScript
+              - listitem [ref=f7e183]: React
+              - listitem [ref=f7e185]: C
+              - listitem [ref=f7e187]: Java
+          - generic [ref=f7e189]:
+            - heading "Frontend & Markup" [level=3] [ref=f7e190]
+            - list [ref=f7e191]:
+              - listitem [ref=f7e192]: Svelte
+              - listitem [ref=f7e194]: Astro
+              - listitem [ref=f7e196]: HTML
+              - listitem [ref=f7e198]: CSS
+              - listitem [ref=f7e200]: Tailwind CSS
+              - listitem [ref=f7e202]: Vite
+              - listitem [ref=f7e204]: Next.js
+              - listitem [ref=f7e206]: Markdown
+              - listitem [ref=f7e208]: LaTeX
+          - generic [ref=f7e210]:
+            - heading "Backend" [level=3] [ref=f7e211]
+            - list [ref=f7e212]:
+              - listitem [ref=f7e213]: Spring
+              - listitem [ref=f7e215]: Node.js
+              - listitem [ref=f7e217]: Express
+              - listitem [ref=f7e219]: FastAPI
+          - generic [ref=f7e221]:
+            - heading "Database" [level=3] [ref=f7e222]
+            - list [ref=f7e223]:
+              - listitem [ref=f7e224]: PostgreSQL
+              - listitem [ref=f7e226]: SQLite
+              - listitem [ref=f7e228]: MySQL
+              - listitem [ref=f7e230]: MongoDB
+          - generic [ref=f7e232]:
+            - heading "Data & AI" [level=3] [ref=f7e233]
+            - list [ref=f7e234]:
+              - listitem [ref=f7e235]: Pandas
+              - listitem [ref=f7e237]: NumPy
+              - listitem [ref=f7e239]: scikit-learn
+              - listitem [ref=f7e241]: PyTorch
+              - listitem [ref=f7e243]: TensorFlow
+              - listitem [ref=f7e245]: Jupyter
+          - generic [ref=f7e247]:
+            - heading "OS & Tools" [level=3] [ref=f7e248]
+            - list [ref=f7e249]:
+              - listitem [ref=f7e250]: Arch Linux
+              - listitem [ref=f7e252]: Neovim
+              - listitem [ref=f7e254]: Git
+              - listitem [ref=f7e256]: GitHub
+              - listitem [ref=f7e258]: Docker
+              - listitem [ref=f7e260]: Postman
+              - listitem [ref=f7e262]: VS Code
+              - listitem [ref=f7e264]: Figma
+      - generic [ref=f7e266]:
+        - generic [ref=f7e267]:
+          - generic [ref=f7e268]: 03 / ABOUT ME
+          - generic [ref=f7e269]:
+            - img "Portrait of Alexander Sanford" [ref=f7e275]
+            - generic [ref=f7e276]:
+              - generic [ref=f7e277]: Alexander Sanford
+              - generic [ref=f7e278]: Student · Junior Developer
+          - paragraph [ref=f7e279]: I'm curious about how things work; so I build them to find out.
+          - paragraph [ref=f7e280]: I'm studying Computer Science and building side projects in my free time. I started with web development, then got curious about data and AI. I enjoy learning new tools, writing clean code, and working with a team. I'm still early in my career, and I want to learn from people who know more than me.
+        - generic [ref=f7e281]:
+          - heading "EDUCATION & EXPERIENCE" [level=3] [ref=f7e282]
+          - list [ref=f7e283]:
+            - listitem [ref=f7e284]:
+              - generic [ref=f7e286]: 2025 - Present
+              - generic [ref=f7e287]:
+                - generic [ref=f7e288]: B.Sc. Computer Science
+                - generic [ref=f7e289]: Khon Kaen University
+      - generic [ref=f7e290]:
+        - generic [ref=f7e291]: 04 / CONTACT
+        - heading "Let's build something together." [level=2] [ref=f7e292]
+        - paragraph [ref=f7e293]: Have an internship, a project, or just a question? Send me a message.
+        - link "alexander.sanford.contact@pm.me" [ref=f7e294] [cursor=pointer]:
+          - /url: mailto:alexander.sanford.contact@pm.me
+        - list [ref=f7e295]:
+          - listitem [ref=f7e296]:
+            - link "GitHub ↗" [ref=f7e297] [cursor=pointer]:
+              - /url: https://github.com/AlexanderDev-src
+          - listitem [ref=f7e298]:
+            - link "LinkedIn ↗" [ref=f7e299] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/alexanderxorpatcharapol/
+          - listitem [ref=f7e300]:
+            - link "Kaggle ↗" [ref=f7e301] [cursor=pointer]:
+              - /url: https://kaggle.com/
+          - listitem [ref=f7e302]:
+            - link "Résumé (PDF) (Still on Update) ↗" [ref=f7e303] [cursor=pointer]:
+              - /url: /Alexander-Sanford-Resume.pdf
+          - listitem [ref=f7e304]:
+            - link "Résumé ภาษาไทย (PDF) ↗" [ref=f7e305] [cursor=pointer]:
+              - /url: /Alexander-Sanford-Resume-TH.pdf
+          - listitem [ref=f7e306]:
+            - link "CV (PDF) ↗" [ref=f7e307] [cursor=pointer]:
+              - /url: /Alexander-Sanford-CV.pdf
+          - listitem [ref=f7e308]:
+            - link "CV ภาษาไทย (PDF) ↗" [ref=f7e309] [cursor=pointer]:
+              - /url: /Alexander-Sanford-CV-TH.pdf
+    - contentinfo [ref=f7e310]:
+      - generic [ref=f7e311]: © 2026 Alexander Sanford
+      - link "Back to top ↑" [ref=f7e312] [cursor=pointer]:
+        - /url: "#top"
+  - generic [ref=f7e315]:
+    - button "Menu" [ref=f7e316]
+    - button "Inspect" [ref=f7e322]
+    - button "Audit" [ref=f7e326]
+    - button "Settings" [ref=f7e331]

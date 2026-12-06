@@ -1,0 +1,7 @@
+[   32377ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8766/assets/galaxy/system.svg:1
+[   32377ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8766/assets/galaxy/planets-label.svg:1
+[   32377ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8766/assets/galaxy/planet-nabla.svg:1
+[   32377ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8766/assets/galaxy/planet-social.svg:1
+[   32377ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8766/assets/galaxy/building.svg:1
+[   32378ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8766/assets/galaxy/signal.svg:1
+[   32378ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8766/assets/galaxy/portfolio.svg:1

@@ -314,7 +314,21 @@ export function startCosmos() {
 				// Keep the text label.
 			}
 		};
-		img.src = iconUrl(id);
+		const url = iconUrl(id);
+		if (url.endsWith('.svg')) {
+			// Firefox 162 squashes an SVG that has no width and height when it is drawn on a canvas.
+			fetch(url)
+				.then((res) => res.text())
+				.then((text) => {
+					const svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+					svg.setAttribute('width', '96');
+					svg.setAttribute('height', '96');
+					img.src = `data:image/svg+xml,${encodeURIComponent(svg.outerHTML)}`;
+				})
+				.catch(() => {}); // Keep the text label.
+		} else {
+			img.src = url;
+		}
 		const sprite = new Sprite(new SpriteMaterial({ map, transparent: true, depthWrite: false }));
 		holeGroup.add(sprite);
 		return { sprite, a: Math.random() * TAU, r: R * (1.4 + (i / icons.length) * 3.1) };

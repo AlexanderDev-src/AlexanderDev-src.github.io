@@ -135,6 +135,12 @@ export const resume: Resume = {
 						"Built a timed writing editor with drafts, feedback, and mistake tracking.",
 					],
 				},
+				Empyrean: {
+					points: [
+						"Building a personal Hyprland desktop with Quickshell (QML), made to fit my own daily use; still in development.",
+						"Built a bar, Dock, launcher, control center, calendar, settings, and lock screen, with colors that follow the wallpaper.",
+					],
+				},
 				Meridian: {
 					points: [
 						"Developed a desktop focus timer with Tauri, Rust, and TypeScript, where each work session is a flight on a real route that lasts about as long as the session.",
@@ -198,6 +204,12 @@ export const resume: Resume = {
 						"พัฒนาเว็บแอปสำหรับฝึก IELTS ที่รวมการฝึกคำศัพท์และการเขียนไว้ในที่เดียว",
 						"สร้างระบบทบทวนคำศัพท์แบบ Spaced Repetition สไตล์ Anki ด้วยอัลกอริทึม FSRS",
 						"สร้างหน้าเขียนเรียงความแบบจับเวลา พร้อมฉบับร่าง ฟีดแบ็ก และการติดตามข้อผิดพลาด",
+					],
+				},
+				Empyrean: {
+					points: [
+						"พัฒนาเดสก์ท็อปส่วนตัวบน Hyprland ด้วย Quickshell (QML) ให้ตรงกับการใช้งานของตัวเอง และยังพัฒนาอยู่",
+						"สร้าง Bar, Dock, Launcher, ศูนย์ควบคุม, ปฏิทิน, หน้าตั้งค่า และหน้าล็อก โดยสีเปลี่ยนตามวอลเปเปอร์",
 					],
 				},
 				Meridian: {

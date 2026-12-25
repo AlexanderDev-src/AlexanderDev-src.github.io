@@ -155,6 +155,21 @@ export const projectFilterKeys = (project: Project) =>
 // The order here only decides between projects that finished in the same month.
 export const projects: Project[] = [
 	{
+		name: "Empyrean",
+		year: "24 Dec 2026 - Present",
+		kind: "Hyprland dotfiles",
+		description:
+			"My Hyprland dotfiles, made to fit the way I want to use Hyprland. It's not a serious project, just something for my own desktop, and I'm still working on it. So far it has a bar, a Dock, a launcher, a control center, a calendar, settings and a lock screen, with colors that follow the wallpaper.",
+		tags: ["Hyprland", "Quickshell", "QML", "Lua", "Shell"],
+		photos: [
+			{ src: "/projects/empyrean/desktop.webp", caption: "Desktop" },
+			{ src: "/projects/empyrean/launcher.webp", caption: "Launcher" },
+			{ src: "/projects/empyrean/settings.webp", caption: "Settings" },
+			{ src: "/projects/empyrean/lock.webp", caption: "Lock screen" },
+		],
+		code: "https://github.com/AlexanderDev-src/empyrean",
+	},
+	{
 		name: "Plagiarism Checker",
 		year: "10 Nov 2026 - 11 Nov 2026",
 		kind: "Full-stack web app",

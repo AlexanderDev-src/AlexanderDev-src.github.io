@@ -1,0 +1,366 @@
+---
+/* From Uiverse.io by omriluz (the form and its moving gradient border) */
+import { site } from '../data/site';
+
+// Opened by any link with [data-contact-open]. Without JavaScript that link just goes to its href.
+---
+
+<dialog class="talk" aria-labelledby="talk-title" data-to={site.email} data-key={site.contactKey}>
+	<div class="talk__card">
+		<header class="talk__head">
+			<h2 class="talk__title" id="talk-title">Hey, glad you're here.</h2>
+			<button type="button" class="talk__close" aria-label="Close" data-talk-close>✕</button>
+		</header>
+
+		<form class="talk__form">
+			<div class="talk__group">
+				<label for="talk-email">Your email, or your company's</label>
+				<input
+					id="talk-email"
+					name="email"
+					type="email"
+					autocomplete="email"
+					placeholder="you@company.com"
+					required
+					autofocus
+				/>
+			</div>
+			<div class="talk__group">
+				<label for="talk-message">Yes? How can I help you?</label>
+				{/* Short enough for the mail link, the way out when sending fails. */}
+				<textarea
+					id="talk-message"
+					name="message"
+					maxlength="1000"
+					placeholder="An internship? A project? Or just a hello. Thank you for stopping by!"
+					required></textarea>
+			</div>
+
+			<div class="talk__actions">
+				<button type="submit" class="talk__send"><span class="talk__send-label">Send it over</span> <span class="mono" aria-hidden="true">→</span></button>
+				<button type="button" class="talk__later" data-talk-close>Maybe later</button>
+			</div>
+
+			<p class="talk__note">
+				No rush. It lands straight in my inbox (by way of Web3Forms), and I only use your email to write back.
+			</p>
+			<p class="talk__sent" role="status"></p>
+		</form>
+	</div>
+</dialog>
+
+<script>
+	const dialog = document.querySelector<HTMLDialogElement>('.talk');
+	if (dialog) setupTalk(dialog);
+
+	function mailLink(to: string, from: string, message: string) {
+		const subject = encodeURIComponent('Hello from your portfolio');
+		const body = encodeURIComponent(`${message}\n\nReply to: ${from}`.replace(/\r?\n/g, '\r\n'));
+		return `mailto:${to}?subject=${subject}&body=${body}`;
+	}
+
+	async function send(key: string, email: string, message: string) {
+		const response = await fetch('https://api.web3forms.com/submit', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+			body: JSON.stringify({
+				access_key: key,
+				subject: 'New message from your portfolio',
+				from_name: 'Portfolio',
+				email,
+				message,
+			}),
+			signal: AbortSignal.timeout(15000),
+		});
+		const result = await response.json();
+		if (!response.ok || !result.success) throw new Error(result.body?.message ?? result.message ?? 'Not sent');
+	}
+
+	function setupTalk(dialog: HTMLDialogElement) {
+		const form = dialog.querySelector<HTMLFormElement>('.talk__form')!;
+		const sent = dialog.querySelector<HTMLElement>('.talk__sent')!;
+		const button = dialog.querySelector<HTMLButtonElement>('.talk__send')!;
+		const label = dialog.querySelector<HTMLElement>('.talk__send-label')!;
+		const to = dialog.dataset.to!;
+		let sending = false;
+
+		document.querySelectorAll<HTMLElement>('[data-contact-open]').forEach((link) => {
+			link.addEventListener('click', (event) => {
+				// Also stops the jump to the section (scripts/jump.ts).
+				event.preventDefault();
+				if (!sending) sent.textContent = '';
+				dialog.showModal();
+				document.body.style.overflow = 'hidden';
+			});
+		});
+
+		// The text stays in the form, so closing by accident loses nothing.
+		dialog.addEventListener('close', () => {
+			document.body.style.overflow = '';
+		});
+
+		dialog.addEventListener('click', (event) => {
+			if ((event.target as Element).closest('[data-talk-close]')) dialog.close();
+		});
+
+		// Pressing the dark area closes too. Not on click: selecting text and letting go outside
+		// the card would count as one.
+		dialog.addEventListener('pointerdown', (event) => {
+			if (event.target === dialog) dialog.close();
+		});
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			if (sending) return;
+			const data = new FormData(form);
+			const email = String(data.get('email')).trim();
+			const message = String(data.get('message')).trim();
+			if (!message) {
+				sent.textContent = 'The message is still empty. A few words are plenty.';
+				return;
+			}
+
+			sending = true;
+			button.setAttribute('aria-disabled', 'true');
+			label.textContent = 'Sending...';
+			sent.textContent = '';
+			try {
+				await send(dialog.dataset.key!, email, message);
+				form.reset();
+				sent.textContent = "Got it, thank you! I'll write back soon.";
+			} catch (error) {
+				console.error('Contact form:', error);
+				// The text stays in the form, and the visitor's own email app is the way out.
+				const link = document.createElement('a');
+				link.href = mailLink(to, email, message);
+				link.textContent = 'Send it from your email app';
+				sent.replaceChildren("That didn't go through, sorry. Your message is still here. ", link, ` or write to ${to}`);
+			} finally {
+				sending = false;
+				button.removeAttribute('aria-disabled');
+				label.textContent = 'Send it over';
+			}
+		});
+	}
+</script>
+
+<style>
+	.talk {
+		width: min(440px, 100% - 2 * var(--gutter));
+		max-height: calc(100dvh - 32px);
+		margin: auto;
+		padding: 0;
+		border: 0;
+		border-radius: 16px;
+		background: transparent;
+		color: var(--color-text);
+		text-align: left;
+	}
+
+	.talk::backdrop {
+		background: oklch(0.06 0.015 250 / 0.72);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+	}
+
+	.talk__card {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+		padding: 28px 24px;
+		border: 2px solid transparent;
+		border-radius: 16px;
+		background:
+			linear-gradient(oklch(0.16 0.03 262), oklch(0.13 0.028 262)) padding-box,
+			linear-gradient(145deg, transparent 35%, var(--color-warm), oklch(0.8 0.11 245)) border-box;
+		background-size: 200% 100%;
+		font-size: 15px;
+	}
+
+	.talk__head {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 16px;
+	}
+
+	.talk__title {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: clamp(22px, 6vw, 27px);
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+	}
+
+	.talk__close {
+		flex-shrink: 0;
+		width: 44px;
+		height: 44px;
+		margin: -6px -4px 0 0;
+		border: 1px solid oklch(1 0 0 / 0.28);
+		border-radius: 50%;
+		background: oklch(1 0 0 / 0.08);
+		color: var(--color-text);
+		font-size: 18px;
+		cursor: pointer;
+		transition:
+			border-color 0.2s,
+			color 0.2s;
+	}
+
+	.talk__close:hover {
+		border-color: var(--color-warm);
+		color: var(--color-warm);
+	}
+
+	.talk__form {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	.talk__group {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.talk__group label {
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--color-text-soft);
+	}
+
+	/* 16px: iPhones zoom the page when a smaller field gets focus. */
+	.talk__group input,
+	.talk__group textarea {
+		width: 100%;
+		padding: 12px 16px;
+		border: 1px solid oklch(1 0 0 / 0.22);
+		border-radius: var(--radius-sm);
+		background: oklch(1 0 0 / 0.03);
+		color: var(--color-text);
+		font-size: 16px;
+		transition: border-color 0.2s;
+	}
+
+	.talk__group textarea {
+		height: 124px;
+		resize: none;
+	}
+
+	.talk__group ::placeholder {
+		color: var(--color-faint);
+		opacity: 0.75;
+	}
+
+	.talk__group input:focus,
+	.talk__group textarea:focus {
+		outline: 1px solid var(--color-warm);
+		outline-offset: 0;
+		border-color: var(--color-warm);
+	}
+
+	.talk__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	.talk__send,
+	.talk__later {
+		padding: 12px 16px;
+		border: 1px solid transparent;
+		border-radius: var(--radius-sm);
+		font-weight: 600;
+		white-space: nowrap;
+		cursor: pointer;
+		transition:
+			background-color 0.2s,
+			border-color 0.2s;
+	}
+
+	.talk__send:active,
+	.talk__later:active {
+		scale: 0.95;
+	}
+
+	.talk__send {
+		flex: 1;
+		display: flex;
+		justify-content: center;
+		gap: 8px;
+		background: var(--color-warm);
+		color: oklch(0.16 0.03 60);
+	}
+
+	.talk__send:hover {
+		background: var(--color-warm-hot);
+	}
+
+	.talk__send[aria-disabled] {
+		opacity: 0.6;
+		cursor: progress;
+	}
+
+	.talk__later {
+		border-color: oklch(1 0 0 / 0.28);
+		background: transparent;
+		color: var(--color-text);
+	}
+
+	.talk__later:hover {
+		border-color: var(--color-text);
+		background: oklch(1 0 0 / 0.06);
+	}
+
+	.talk__note {
+		font-size: 13px;
+		line-height: 1.6;
+		color: var(--color-faint);
+	}
+
+	.talk__sent {
+		font-size: 14px;
+		line-height: 1.6;
+		color: var(--color-warm-hot);
+		overflow-wrap: anywhere;
+	}
+
+	.talk__sent :global(a) {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.talk__sent:empty {
+		display: none;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.talk[open] {
+			animation: talk-in 0.4s var(--ease-out);
+		}
+
+		.talk__card {
+			animation: talk-border 5s ease infinite;
+		}
+	}
+
+	@keyframes talk-in {
+		from {
+			opacity: 0;
+			transform: translateY(16px) scale(0.97);
+		}
+	}
+
+	@keyframes talk-border {
+		0%,
+		100% {
+			background-position: 0% 50%;
+		}
+		50% {
+			background-position: 100% 50%;
+		}
+	}
+</style>

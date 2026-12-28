@@ -1,4 +1,5 @@
 ---
+import ContactButton from '../ContactButton.astro';
 import { site } from '../../data/site';
 ---
 
@@ -14,8 +15,8 @@ import { site } from '../../data/site';
 
 		<div class="hero__name">
 			<h1 class="hero__title">
-				<span class="hero__line" data-depth>Hi, I'm</span>{' '}
-				<span class="hero__line gradient-text" data-depth>{site.name.split(' ')[0]}.</span>
+				<span class="hero__line" data-depth>Hi, I'm here.</span>{' '}
+				<span class="hero__line gradient-text" data-depth>{site.name.split(' ')[0]}</span>
 			</h1>
 			<p class="hero__realname" data-depth>{site.realName}</p>
 		</div>
@@ -23,17 +24,19 @@ import { site } from '../../data/site';
 		<p class="hero__intro" data-depth>{site.intro}</p>
 
 		<div class="hero__actions" data-depth>
-			<a class="btn btn--primary" href="#work">Explore my work <span class="mono" aria-hidden="true">→</span></a>
+			<ContactButton href="#contact" data-contact-open>Contact me</ContactButton>
 			{/* Each PDF opens in a new tab, where the browser shows it like a file. */}
-			<div class="resume" role="group" aria-label="Résumé">
-				<span class="resume__label">Résumé</span>
-				<a class="resume__lang" href={site.resume.en} target="_blank" rel="noopener" hreflang="en">English <span class="mono" aria-hidden="true">↗</span></a>
-				<a class="resume__lang" href={site.resume.th} target="_blank" rel="noopener" hreflang="th" lang="th">ไทย <span class="mono" aria-hidden="true">↗</span></a>
-			</div>
-			<div class="resume" role="group" aria-label="CV">
-				<span class="resume__label">CV</span>
-				<a class="resume__lang" href={site.cv.en} target="_blank" rel="noopener" hreflang="en">English <span class="mono" aria-hidden="true">↗</span></a>
-				<a class="resume__lang" href={site.cv.th} target="_blank" rel="noopener" hreflang="th" lang="th">ไทย <span class="mono" aria-hidden="true">↗</span></a>
+			<div class="hero__docs">
+				<div class="resume" role="group" aria-label="Résumé">
+					<span class="resume__label">Résumé</span>
+					<a class="resume__lang" href={site.resume.en} target="_blank" rel="noopener" hreflang="en" aria-label="English">EN <span class="mono" aria-hidden="true">↗</span></a>
+					<a class="resume__lang" href={site.resume.th} target="_blank" rel="noopener" hreflang="th" aria-label="Thai">TH <span class="mono" aria-hidden="true">↗</span></a>
+				</div>
+				<div class="resume resume--cv" role="group" aria-label="CV">
+					<span class="resume__label">CV</span>
+					<a class="resume__lang" href={site.cv.en} target="_blank" rel="noopener" hreflang="en" aria-label="English">EN <span class="mono" aria-hidden="true">↗</span></a>
+					<a class="resume__lang" href={site.cv.th} target="_blank" rel="noopener" hreflang="th" aria-label="Thai">TH <span class="mono" aria-hidden="true">↗</span></a>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -161,13 +164,19 @@ import { site } from '../../data/site';
 
 	.hero__line {
 		display: inline-block;
+		white-space: nowrap;
+	}
+
+	/* The name sits under the greeting, smaller. */
+	.hero__line:last-child {
+		font-size: 0.6em;
 	}
 
 	.hero__title {
 		font-family: var(--font-display);
 		font-weight: 800;
-		/* "Alexander." is about 8.1em wide; the cap keeps it on small screens. */
-		font-size: min(clamp(52px, 8.4vw, 128px), (100vw - 2 * var(--gutter)) / 8.4);
+		/* "Hi, I'm here." is about 8.4em wide; the cap keeps it on small screens. */
+		font-size: min(clamp(52px, 8.4vw, 128px), (100vw - 2 * var(--gutter)) / 8.7);
 		line-height: 0.92;
 		letter-spacing: -0.035em;
 	}
@@ -197,50 +206,41 @@ import { site } from '../../data/site';
 
 	.hero__actions {
 		display: flex;
-		flex-wrap: wrap;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 24px;
+	}
+
+	/* Résumé above CV. The grid makes both the same width, with their links lined up. */
+	.hero__docs {
+		display: grid;
 		gap: 12px;
-	}
-
-	.btn {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		padding: 14px 22px;
-		border: 1px solid transparent;
-		border-radius: var(--radius-sm);
-		font-size: 15px;
-		font-weight: 600;
-		transition:
-			background-color 0.2s,
-			border-color 0.2s,
-			color 0.2s;
-	}
-
-	.btn--primary {
-		background: var(--color-warm);
-		color: oklch(0.16 0.03 60);
-	}
-
-	.btn--primary:hover {
-		background: var(--color-warm-hot);
-		color: oklch(0.16 0.03 60);
 	}
 
 	/* One outlined button split into the label and a link per language. */
 	.resume {
+		/* Nebula blue. Not --color-accent: that changes with the section. */
+		--tone: oklch(0.8 0.11 245);
 		display: flex;
 		align-items: stretch;
-		border: 1px solid oklch(1 0 0 / 0.2);
+		border: 1px solid color-mix(in oklch, var(--tone) 60%, transparent);
 		border-radius: var(--radius-sm);
 		font-size: 15px;
 		font-weight: 600;
 	}
 
+	.resume--cv {
+		--tone: var(--color-status);
+	}
+
 	.resume__label {
+		flex: 1;
 		display: flex;
 		align-items: center;
 		padding: 14px 16px 14px 22px;
-		color: var(--color-muted);
+		border-radius: calc(var(--radius-sm) - 1px) 0 0 calc(var(--radius-sm) - 1px);
+		background: var(--tone);
+		color: oklch(0.16 0.03 250);
 	}
 
 	.resume__lang {
@@ -248,7 +248,7 @@ import { site } from '../../data/site';
 		align-items: center;
 		gap: 8px;
 		padding: 14px 18px;
-		border-left: 1px solid oklch(1 0 0 / 0.14);
+		border-left: 1px solid color-mix(in oklch, var(--tone) 40%, transparent);
 		transition:
 			background-color 0.2s,
 			color 0.2s;
@@ -260,8 +260,8 @@ import { site } from '../../data/site';
 
 	.resume__lang:hover,
 	.resume__lang:focus-visible {
-		background: oklch(1 0 0 / 0.06);
-		color: var(--color-warm);
+		background: color-mix(in oklch, var(--tone) 16%, transparent);
+		color: var(--tone);
 	}
 
 	.hero__visual {

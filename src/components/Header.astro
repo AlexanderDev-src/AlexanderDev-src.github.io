@@ -14,10 +14,6 @@ const welcome = import.meta.env.BASE_URL;
 
 		<div class="header__links">
 			{nav.map((item) => <a href={item.href}>{item.label}</a>)}
-			<span class="header__status">
-				<span class="header__dot" aria-hidden="true"></span>
-				{site.status.replaceAll(' · ', '\u00a0· ')}
-			</span>
 			<span class="header__indicator" aria-hidden="true"></span>
 		</div>
 	</nav>
@@ -193,32 +189,6 @@ const welcome = import.meta.env.BASE_URL;
 		.header__indicator {
 			transition: opacity 0.3s;
 		}
-	}
-
-	/* The text may wrap on small screens. A 16px radius is half the one-line height,
-	   so it still reads as a pill on one line and as a rounded box on two. */
-	.header__status {
-		display: flex;
-		align-items: flex-start;
-		gap: 8px;
-		min-width: 0;
-		padding: 6px 12px;
-		border: 1px solid var(--hairline-strong);
-		border-radius: 16px;
-		font-size: 13px;
-		font-weight: 500;
-		line-height: 1.5;
-		color: var(--color-muted);
-		text-wrap: balance;
-	}
-
-	.header__dot {
-		flex-shrink: 0;
-		width: 7px;
-		height: 7px;
-		margin-top: calc((1.5em - 7px) / 2);
-		border-radius: 50%;
-		background: var(--color-status);
 	}
 
 	/* A small ember planet circles the mark. */

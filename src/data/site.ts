@@ -3,11 +3,13 @@
 export const site = {
 	name: "Alexander Sanford",
 	// Shown under the name in the hero.
-	realName: "Or : Patcharapol Pantawee (Thai)",
+	realName: "xor ➜ Patcharapol Pantawee (Thai)",
 	role: "Student · Junior Developer",
 	focus: "Web · Data · AI",
-	status: "Studying & building projects · Open to internships",
 	email: "alexander.sanford.contact@pm.me",
+	// Web3Forms key: sends the contact popup to your inbox. It is made to be public, so it can stay here.
+	// The inbox it goes to is set at web3forms.com, not by `email` above.
+	contactKey: "14568f32-5b51-4e21-837c-0dfece5bab64",
 	// Résumé PDFs, one per language, made from src/data/resume.ts when the site builds.
 	// The path sets the file's URL and the name it saves under.
 	resume: {

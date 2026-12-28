@@ -3,10 +3,9 @@
 export const site = {
 	name: "Alexander Sanford",
 	// Shown under the name in the hero.
-	realName: "Or : Patcharapol Pantawee (Thai)",
+	realName: "xor ➜ Patcharapol Pantawee (Thai)",
 	role: "Student · Junior Developer",
 	focus: "Web · Data · AI",
-	status: "Studying & building projects · Open to internships",
 	email: "alexander.sanford.contact@pm.me",
 	// Résumé PDFs, one per language, made from src/data/resume.ts when the site builds.
 	// The path sets the file's URL and the name it saves under.

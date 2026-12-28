@@ -1,0 +1,107 @@
+---
+/* From Uiverse.io by narmesh_sah - https://uiverse.io/narmesh_sah/hungry-pig-40
+   MIT License, Copyright (c) narmesh_sah (Narmesh Kumar Sah) */
+
+// Between the welcome page and the portfolio: the black hole swallows the screen (Welcome.astro), the
+// stars turn in the dark, then the portfolio emerges. scripts/loader.ts decides when it leaves.
+---
+
+<div class="loader" id="loader" role="status">
+	<span class="sr-only">Loading</span>
+	<div class="loader__stars" aria-hidden="true">
+		<div class="loader__star"></div>
+		<div class="loader__star"></div>
+		<div class="loader__star"></div>
+		<div class="loader__star"></div>
+		<div class="loader__star"></div>
+	</div>
+</div>
+
+{/* Runs before the first paint. Without JavaScript or with reduced motion, the loader never shows. */}
+<script is:inline>
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.loading = '';
+</script>
+
+<style>
+	.loader {
+		position: fixed;
+		inset: 0;
+		z-index: 200;
+		display: none;
+		place-items: center;
+		/* The colour the black hole leaves behind, so the two join without a seam. */
+		background: var(--color-horizon);
+	}
+
+	:global(html[data-loading]) .loader {
+		display: grid;
+	}
+
+	:global(html[data-loading]) {
+		overflow: hidden;
+	}
+
+	/* The page's own entrance waits behind the loader, so it is not missed. */
+	:global(html[data-loading] .page *),
+	:global(html[data-loading] .page *::before),
+	:global(html[data-loading] .page *::after) {
+		animation-play-state: paused !important;
+	}
+
+	/* The stars are sized in % of this box. */
+	.loader__stars {
+		position: relative;
+		width: min(100vw, 720px);
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		filter: drop-shadow(0 0 2px #fff);
+	}
+
+	.loader__star {
+		position: absolute;
+		width: 10%;
+		aspect-ratio: 1;
+		background-color: #fef3fc;
+		clip-path: polygon(
+			50% 0%,
+			61% 35%,
+			98% 35%,
+			68% 57%,
+			79% 91%,
+			50% 70%,
+			21% 91%,
+			32% 57%,
+			2% 35%,
+			39% 35%
+		);
+		animation: loader-rotate 6s infinite;
+	}
+
+	.loader__star:nth-child(2) {
+		width: 12%;
+		animation-delay: 1s;
+	}
+
+	.loader__star:nth-child(3) {
+		width: 14%;
+		animation-delay: 1.5s;
+	}
+
+	.loader__star:nth-child(4) {
+		width: 16%;
+		animation-delay: 2s;
+	}
+
+	.loader__star:nth-child(5) {
+		width: 18%;
+		animation-delay: 2.5s;
+	}
+
+	@keyframes loader-rotate {
+		to {
+			rotate: 360deg;
+		}
+	}
+</style>
